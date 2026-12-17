@@ -13,8 +13,14 @@ An AI travel assistant for Umrah websites. It answers questions from the site's 
 - **Generic engine + domain pack.** slots, pricing rules, ranking, cards and prompts live in versioned config.
 - **Exact prices.** Computed in code from rate tables, never by an LLM.
 - **Resilient.** LLM fallback chain: Groq → Gemini → Workers AI → OpenAI, with a no-LLM degraded mode.
-- **Guarded.** Layered guardrails mapped to the OWASP Top 10 for LLM Applications.
-- **Serverless and $0 to run** at demo scale on Cloudflare's free plan.
+- **Guardrail design.** The README maps project safeguards to relevant OWASP LLM risks; this is not an independent audit or certification.
+- **Development architecture.** Cloudflare services are part of the documented design. Review active deployment settings and provider limits before assuming availability or cost.
+
+## Verify the engine locally
+
+Review the engine exports: schema-based pack compilation, slot policy, preference updates and grounded-turn processing. Run `pnpm test` from the workspace and use synthetic hotel tables to check that rates come from code and data rather than prose from a model.
+
+The WhatsApp step opens a lead enquiry for staff. It is not a WhatsApp Business API integration or a completed booking.
 
 ## Tech stack
 
